@@ -22,51 +22,99 @@
 <main>
   <div class="card">
     <h1>Dento — Maxfiylik siyosati</h1>
-    <p class="muted">Kuchga kirgan sana: 2026-yil 16-noyabr</p>
+    <p class="muted">Yangilangan sana: 2026-yil 11-dekabr</p>
 
-    <p>Dento — stomatologlar uchun kabinet daftari (bemorlar, qabul jadvali, davolash, to'lovlar va laboratoriya buyurtmalari). Ushbu siyosat ilova qanday ma'lumot to'plashi va undan qanday foydalanishini tushuntiradi.</p>
+    <p>Dento — stomatologlar va stomatologiya klinikalari uchun ish daftari (bemorlar, qabul jadvali, davolash, to'lovlar va laboratoriya buyurtmalari). Ushbu siyosat ilova (telefon va veb) qanday ma'lumot to'plashi, uni kim ko'rishi va undan qanday foydalanilishini tushuntiradi.</p>
 
     <h2>Qanday ma'lumot to'planadi</h2>
     <ul>
-      <li><b>Shifokor hisobi:</b> kirish uchun telefon raqami yoki Google hisobi (ism va email).</li>
-      <li><b>Shifokor kiritgan ma'lumotlar:</b> bemorlarning ismi, telefon raqami, tug'ilgan yili, tibbiy izoh, qabullar, davolash yozuvlari, tish rasmlari, to'lovlar va laboratoriya buyurtmalari.</li>
-      <li><b>Telegram bot:</b> bemor botga o'zi ulanganda uning Telegram chat identifikatori (eslatma yuborish va qabulga yozilish uchun).</li>
+      <li><b>Shifokor hisobi:</b> kirish uchun telefon raqami. Kirish bir martalik SMS kod bilan; parol ham, boshqa hisob (Google va h.k.) ham ishlatilmaydi.</li>
+      <li><b>Klinika va xodimlar:</b> klinika nomi, manzili va ish vaqti; xodimlarning ismi, telefon raqami va roli (rahbar, shifokor, administrator). Shifokor o'zi xohlasa — mutaxassisligi va surati.</li>
+      <li><b>Shifokor kiritgan bemor ma'lumotlari:</b> bemorning ismi, telefon raqami, tug'ilgan sanasi, tibbiy izohlar, qabullar, tish formulasi, davolash yozuvlari va rejasi, tish rasmlari, to'lovlar, qarzlar va laboratoriya buyurtmalari.</li>
+      <li><b>Telegram bot va yozilish sahifasi:</b> bemor klinika botiga o'zi ulanganda uning Telegram chat identifikatori, o'zi yuborgan telefon raqami, qabulga yozilish so'rovlari va qabuldan keyin qo'ygan bahosi (izohi bilan).</li>
+      <li><b>Qurilma:</b> bildirishnoma yuborish uchun push identifikatori va ilovaning versiyasi.</li>
     </ul>
 
     <h2>Ma'lumotdan qanday foydalaniladi</h2>
     <ul>
-      <li>Faqat ilova ishlashi uchun: ma'lumotlarni saqlash, qurilmalar o'rtasida sinxronlash, bemorlarga qabul eslatmalarini yuborish.</li>
-      <li>Ma'lumotlar sotilmaydi, reklama uchun ishlatilmaydi va uchinchi shaxslarga berilmaydi.</li>
+      <li>Faqat ilova ishlashi uchun: ma'lumotni saqlash, qurilmalar o'rtasida sinxronlash, bemorlarga qabul eslatmalarini yuborish va shifokorga yangi so'rov haqida bildirishnoma yuborish.</li>
+      <li>Ma'lumotlar sotilmaydi va reklama uchun ishlatilmaydi. Ilovada reklama va kuzatuv (tracking) vositalari yo'q.</li>
     </ul>
 
+    <h2>Ma'lumotni kim ko'radi</h2>
+    <ul>
+      <li><b>Yakka shifokor:</b> kabinet ma'lumotlarini faqat o'zi ko'radi.</li>
+      <li><b>Klinika:</b> klinika rahbari qo'shgan xodimlar (shifokorlar va administrator) shu klinikaning bemorlari va yozuvlarini o'z roliga yarasha ko'radi. Boshqa klinikaning ma'lumoti ko'rinmaydi.</li>
+      <li><b>Dento jamoasi:</b> xizmatni yuritish uchun faqat quyidagilarni ko'radi — klinika nomi, rahbarning telefon raqami, xodimlar soni, SMS balansi hamda sanoq darajasidagi faollik: nechta qabul yozilgani, hisobga oxirgi kirish vaqti va ilova versiyasi.</li>
+      <li>Dento jamoasi bemor yozuvlarining mazmunini (bemor ismi, telefoni, tibbiy izoh, davolash, to'lov, rasmlar) ko'rmaydi va ko'rib chiqmaydi. Serverga texnik xizmat ko'rsatish huquqi faqat ishlab chiquvchida; nosozlikni tuzatish uchun yozuvlarga qarash zarur bo'lib qolsa, bu faqat klinikaning murojaati va roziligi bilan qilinadi.</li>
+    </ul>
+
+    <h2>Uchinchi tomon xizmatlari</h2>
+    <ul>
+      <li><b>Supabase</b> — ma'lumotlar bazasi, fayllar (tish rasmlari) va hisobga kirish.</li>
+      <li><b>Eskiz.uz</b> (O'zbekistondagi SMS xizmati) — kirish kodini yuboradi. Klinika SMS eslatmani yoqqan bo'lsa, eslatmani yetkazish uchun Eskiz.uz'ga bemorning telefon raqami va eslatma matni uzatiladi; matnda bemorning ismi, qabul vaqti va shifokor yoki klinika nomi bo'ladi.</li>
+      <li><b>Telegram</b> — botga o'zi ulangan bemorlarga eslatma yuborish, qabulga yozilish va baholash.</li>
+      <li><b>Firebase Cloud Messaging (Google) va Apple Push Notification service</b> — shifokor telefoniga bildirishnoma yetkazish.</li>
+    </ul>
+    <p>Bu xizmatlarga faqat o'z vazifasini bajarishi uchun zarur ma'lumot uzatiladi.</p>
+
     <h2>Qayerda saqlanadi</h2>
-    <p>Ma'lumotlar telefoningizda va Supabase bulut serverlarida saqlanadi. Har bir shifokor faqat o'z kabinetining ma'lumotlarini ko'radi. Kirish kodi SMS orqali Eskiz.uz xizmati, eslatmalar esa Telegram orqali yuboriladi.</p>
+    <p>Ma'lumotlar qurilmangizda (telefon yoki brauzer) va Supabase bulut serverlarida saqlanadi. Bu serverlar O'zbekistondan tashqarida, chet elda joylashgan. Qurilma bilan server o'rtasidagi aloqa shifrlangan (HTTPS).</p>
 
     <h2>Ma'lumotni o'chirish</h2>
-    <p>Hisobingiz va barcha ma'lumotlaringizni o'chirishni quyidagi emailga yozib so'rashingiz mumkin. So'rov 30 kun ichida bajariladi.</p>
+    <p>Hisobni ilovaning o'zida o'chirish mumkin: Sozlamalar → «Hisobni o'chirish». Rahbar hisobini o'chirsa, klinika, bemorlar, qabullar, to'lovlar va rasmlar serverdan ham, qurilmadan ham butunlay o'chiriladi. Shifokor yoki administrator hisobini o'chirsa, o'zi klinikadan chiqadi, klinika yozuvlari esa klinikada qoladi. O'chirishni quyidagi manzilga yozib ham so'rash mumkin — so'rov 30 kun ichida bajariladi.</p>
+    <p>Bemor o'ziga tegishli ma'lumot bo'yicha (ko'rish, tuzatish, o'chirish) o'zi qatnaydigan klinikaga murojaat qiladi: bemor yozuvlarini klinika kiritadi va yuritadi.</p>
 
     <h2>Aloqa</h2>
-    <p>Savollar bo'yicha: <a href="mailto:bosimbekovsirojiddin@gmail.com">bosimbekovsirojiddin@gmail.com</a></p>
+    <p>Savollar bo'yicha: <a href="mailto:bosimbekovsirojiddin@gmail.com">bosimbekovsirojiddin@gmail.com</a>, Telegram: <a href="https://t.me/sirojiddin489">@sirojiddin489</a></p>
   </div>
 
   <div class="card">
     <h1>Dento — Privacy Policy</h1>
-    <p class="muted">Effective: November 16, 2026</p>
-    <p>Dento is a practice notebook for dentists (patients, schedule, treatments, payments, lab orders).</p>
+    <p class="muted">Last updated: December 11, 2026</p>
+    <p>Dento is a practice notebook for dentists and dental clinics (patients, schedule, treatments, payments, lab orders). This policy explains what data the app (mobile and web) collects, who can see it and how it is used.</p>
+
     <h2>Data we collect</h2>
     <ul>
-      <li>Dentist account: phone number or Google account (name, email) used to sign in.</li>
-      <li>Data the dentist enters: patient names, phone numbers, birth year, medical notes, appointments, treatment records, tooth photos, payments and lab orders.</li>
-      <li>Telegram bot: a patient's Telegram chat ID when the patient connects to the bot themselves (for reminders and booking).</li>
+      <li><b>Dentist account:</b> the phone number used to sign in. Sign-in uses a one-time SMS code; no password and no third-party account (Google, etc.) is used.</li>
+      <li><b>Clinic and staff:</b> clinic name, address and working hours; staff names, phone numbers and roles (owner, dentist, administrator). Optionally, a dentist's speciality and photo.</li>
+      <li><b>Patient data entered by the dentist:</b> patient name, phone number, date of birth, medical notes, appointments, tooth chart, treatment records and plans, tooth photos, payments, debts and lab orders.</li>
+      <li><b>Telegram bot and booking page:</b> when a patient connects to the clinic bot themselves — their Telegram chat ID, the phone number they share, booking requests, and the rating (with comment) they leave after a visit.</li>
+      <li><b>Device:</b> a push notification identifier and the app version.</li>
     </ul>
+
     <h2>How we use it</h2>
-    <p>Only to run the app: storing and syncing data across the dentist's devices and sending appointment reminders. We do not sell data, use it for advertising, or share it with third parties.</p>
+    <ul>
+      <li>Only to run the app: storing data, syncing it across devices, sending appointment reminders to patients and notifying the dentist about new booking requests.</li>
+      <li>We do not sell data or use it for advertising. The app contains no advertising or tracking tools.</li>
+    </ul>
+
+    <h2>Who can see the data</h2>
+    <ul>
+      <li><b>Solo dentist:</b> only the dentist sees their practice data.</li>
+      <li><b>Clinic:</b> staff added by the clinic owner (dentists and an administrator) can see that clinic's patients and records according to their role. Data of other clinics is not visible.</li>
+      <li><b>The Dento team:</b> to operate the service we see only the clinic name, the owner's phone number, the number of staff, the SMS balance and count-level activity: how many appointments were recorded, the time of the last sign-in and the app version.</li>
+      <li>The Dento team does not view or review the content of patient records (patient names, phone numbers, medical notes, treatments, payments, photos). Technical access to the server is held only by the developer; if looking at records ever becomes necessary to fix a problem, this is done only at the clinic's request and with its consent.</li>
+    </ul>
+
+    <h2>Third-party services</h2>
+    <ul>
+      <li><b>Supabase</b> — database, file storage (tooth photos) and sign-in.</li>
+      <li><b>Eskiz.uz</b> (an SMS provider in Uzbekistan) — delivers the sign-in code. If the clinic enables SMS reminders, the patient's phone number and the reminder text are passed to Eskiz.uz to deliver the reminder; the text contains the patient's name, the appointment time and the dentist's or clinic's name.</li>
+      <li><b>Telegram</b> — reminders, booking and ratings for patients who connected to the bot themselves.</li>
+      <li><b>Firebase Cloud Messaging (Google) and Apple Push Notification service</b> — delivering notifications to the dentist's phone.</li>
+    </ul>
+    <p>These services receive only the data they need to do their job.</p>
+
     <h2>Storage</h2>
-    <p>Data is stored on the device and on Supabase cloud servers. Each dentist can access only their own practice's data. Sign-in codes are sent via the Eskiz.uz SMS service; reminders are sent via Telegram.</p>
+    <p>Data is stored on your device (phone or browser) and on Supabase cloud servers. These servers are located abroad, outside Uzbekistan. Traffic between the device and the server is encrypted (HTTPS).</p>
+
     <h2>Deletion</h2>
-    <p>You can request deletion of your account and all data by email; requests are completed within 30 days.</p>
+    <p>You can delete your account in the app: Settings → “Hisobni o'chirish” (Delete account). When an owner deletes their account, the clinic, patients, appointments, payments and photos are permanently deleted from the server and the device. When a dentist or administrator deletes their account, they leave the clinic and the clinic's records stay with the clinic. You can also request deletion by email; requests are completed within 30 days.</p>
+    <p>Patients should contact their clinic about their own data (access, correction, deletion): patient records are entered and maintained by the clinic.</p>
+
     <h2>Contact</h2>
-    <p><a href="mailto:bosimbekovsirojiddin@gmail.com">bosimbekovsirojiddin@gmail.com</a></p>
+    <p><a href="mailto:bosimbekovsirojiddin@gmail.com">bosimbekovsirojiddin@gmail.com</a>, Telegram: <a href="https://t.me/sirojiddin489">@sirojiddin489</a></p>
   </div>
 </main>
 </body>
